@@ -1,0 +1,833 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        background: #0c0c0c;
+        font-family: "Kanit", sans-serif;
+        color: #d7e2ea;
+        overflow-x: hidden;
+      }
+      .hero-heading {
+        background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
+          transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
+      .fade-in-left {
+        opacity: 0;
+        transform: translateX(-80px);
+        transition:
+          opacity 0.9s cubic-bezier(0.25, 0.1, 0.25, 1),
+          transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+      }
+      .fade-in-right {
+        opacity: 0;
+        transform: translateX(80px);
+        transition:
+          opacity 0.9s cubic-bezier(0.25, 0.1, 0.25, 1),
+          transform 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+      }
+      .fade-in-left.visible,
+      .fade-in-right.visible {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
+      .contact-btn {
+        background: linear-gradient(
+          123deg,
+          #18011f 7%,
+          #b600a8 37%,
+          #7621b0 72%,
+          #be4c00 100%
+        );
+        border-radius: 9999px;
+        outline: 2px solid white;
+        outline-offset: -3px;
+        box-shadow:
+          0px 4px 4px rgba(181, 1, 167, 0.25),
+          inset 4px 4px 12px #7721b1;
+        color: white;
+        font-family: "Kanit", sans-serif;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        padding: 12px 32px;
+        font-size: 14px;
+        cursor: pointer;
+        border: none;
+        display: inline-block;
+      }
+      .contact-btn:hover {
+        opacity: 0.9;
+      }
+      .live-btn {
+        border-radius: 9999px;
+        border: 2px solid #d7e2ea;
+        color: #d7e2ea;
+        font-family: "Kanit", sans-serif;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        padding: 10px 28px;
+        font-size: 14px;
+        cursor: pointer;
+        background: transparent;
+      }
+      .live-btn:hover {
+        background: rgba(215, 226, 234, 0.1);
+      }
+      section {
+        position: relative;
+      }
+      #hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        padding: 28px 40px 0;
+        position: relative;
+        z-index: 20;
+      }
+      nav a {
+        color: #d7e2ea;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: opacity 0.2s;
+      }
+      nav a:hover {
+        opacity: 0.7;
+      }
+      .hero-title-wrap {
+        overflow: hidden;
+        padding: 0 10px;
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        padding-top: 8px;
+      }
+      h1.main-title {
+        font-size: 13.5vw;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        white-space: nowrap;
+        width: 100%;
+      }
+      .hero-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 0 40px 36px;
+        position: relative;
+        z-index: 20;
+      }
+      .hero-desc {
+        color: #d7e2ea;
+        font-weight: 300;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        line-height: 1.4;
+        font-size: clamp(0.75rem, 1.4vw, 1.5rem);
+        max-width: 260px;
+      }
+      .hero-portrait {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 0;
+        z-index: 10;
+        width: clamp(280px, 35vw, 520px);
+      }
+      .hero-portrait img {
+        width: 100%;
+        display: block;
+      }
+      #marquee {
+        background: #0c0c0c;
+        padding: 120px 0 40px;
+        overflow: hidden;
+      }
+      .marquee-row {
+        display: flex;
+        gap: 12px;
+        will-change: transform;
+        margin-bottom: 12px;
+      }
+      .marquee-row img {
+        width: 420px;
+        height: 270px;
+        border-radius: 16px;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      #about {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 40px;
+        position: relative;
+        overflow: hidden;
+      }
+      .about-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 56px;
+        position: relative;
+        z-index: 5;
+      }
+      .about-deco {
+        position: absolute;
+        pointer-events: none;
+      }
+      .about-heading {
+        font-size: clamp(3rem, 12vw, 160px);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        text-align: center;
+      }
+      .about-text {
+        color: #d7e2ea;
+        font-weight: 500;
+        text-align: center;
+        line-height: 1.7;
+        max-width: 560px;
+        font-size: clamp(1rem, 2vw, 1.35rem);
+      }
+      .char-wrap {
+        display: inline;
+        position: relative;
+      }
+      .char {
+        transition: opacity 0.1s;
+      }
+      #services {
+        background: #ffffff;
+        border-radius: 60px 60px 0 0;
+        padding: 80px 40px;
+      }
+      .services-heading {
+        font-size: clamp(3rem, 12vw, 160px);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        color: #0c0c0c;
+        text-align: center;
+        margin-bottom: 80px;
+      }
+      .services-list {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .service-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+        border-top: 1px solid rgba(12, 12, 12, 0.15);
+        padding: 48px 0;
+      }
+      .service-item:last-child {
+        border-bottom: 1px solid rgba(12, 12, 12, 0.15);
+      }
+      .svc-num {
+        font-size: clamp(3rem, 10vw, 140px);
+        font-weight: 900;
+        color: #0c0c0c;
+        line-height: 1;
+        flex-shrink: 0;
+        width: clamp(80px, 12vw, 160px);
+      }
+      .svc-content {
+        padding-top: 8px;
+      }
+      .svc-name {
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: clamp(1rem, 2.2vw, 2.1rem);
+        color: #0c0c0c;
+        margin-bottom: 8px;
+      }
+      .svc-desc {
+        font-weight: 300;
+        line-height: 1.7;
+        max-width: 600px;
+        font-size: clamp(0.85rem, 1.6vw, 1.25rem);
+        color: #0c0c0c;
+        opacity: 0.6;
+      }
+      #projects {
+        background: #0c0c0c;
+        border-radius: 60px 60px 0 0;
+        padding: 80px 40px 120px;
+        margin-top: -48px;
+        position: relative;
+        z-index: 10;
+      }
+      .proj-heading {
+        font-size: clamp(3rem, 12vw, 160px);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .proj-stack {
+        position: relative;
+      }
+      .proj-sticky {
+        height: 85vh;
+        position: relative;
+      }
+      .proj-card {
+        position: sticky;
+        top: 96px;
+        border-radius: 56px;
+        border: 2px solid #d7e2ea;
+        background: #0c0c0c;
+        padding: 28px 32px;
+        transform-origin: top center;
+        will-change: transform;
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .card-num {
+        font-size: clamp(2.5rem, 8vw, 100px);
+        font-weight: 900;
+        line-height: 1;
+      }
+      .card-meta {
+        display: flex;
+        flex-direction: column;
+      }
+      .card-cat {
+        color: #d7e2ea;
+        opacity: 0.5;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .card-name {
+        color: #d7e2ea;
+        font-size: clamp(1rem, 2vw, 1.8rem);
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .card-imgs {
+        display: flex;
+        gap: 12px;
+      }
+      .col1 {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 0 0 40%;
+      }
+      .col2 {
+        flex: 1;
+      }
+      .col1 img:first-child {
+        height: clamp(130px, 16vw, 230px);
+        width: 100%;
+        object-fit: cover;
+        border-radius: 40px;
+      }
+      .col1 img:last-child {
+        height: clamp(160px, 22vw, 340px);
+        width: 100%;
+        object-fit: cover;
+        border-radius: 40px;
+      }
+      .col2 img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 40px;
+        min-height: 300px;
+        max-height: 500px;
+      }
+    </style>
+  </head>
+  <body>
+    <div style="overflow-x: clip; background: #0c0c0c">
+      <!-- HERO -->
+      <section id="hero">
+        <nav class="fade-in" id="nav">
+          <a href="#">About</a>
+          <a href="#">Price</a>
+          <a href="#">Projects</a>
+          <a href="#">Contact</a>
+        </nav>
+        <div class="hero-title-wrap">
+          <h1
+            class="main-title hero-heading fade-in"
+            id="h1"
+            style="transition-delay: 0.15s; transform: translateY(40px)"
+          >
+            Hi, i&apos;m Subham
+          </h1>
+        </div>
+        <div
+          class="hero-portrait fade-in"
+          id="portrait"
+          style="
+            transition-delay: 0.6s;
+            transform: translateX(-50%) translateY(30px);
+          "
+        >
+          <img
+            src="https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png"
+            alt="Jack 3D Creator Portrait"
+          />
+        </div>
+        <div class="hero-bottom">
+          <p
+            class="hero-desc fade-in"
+            id="hdesc"
+            style="transition-delay: 0.35s; transform: translateY(20px)"
+          >
+           I am a web devloper and designer specializing in crafting captivating digital experiences. 
+          </p>
+          <button
+            class="contact-btn fade-in"
+            id="hbtn"
+            style="transition-delay: 0.5s; transform: translateY(20px)"
+          >
+            Contact Me
+          </button>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <section id="marquee">
+        <div class="marquee-row" id="row1"></div>
+        <div class="marquee-row" id="row2"></div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <img
+          class="about-deco fade-in-left"
+          id="d1"
+          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png"
+          style="width: 210px; top: 4%; left: 4%; transition-delay: 0.1s"
+          alt=""
+        />
+        <img
+          class="about-deco fade-in-left"
+          id="d2"
+          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
+          style="width: 180px; bottom: 8%; left: 10%; transition-delay: 0.25s"
+          alt=""
+        />
+        <img
+          class="about-deco fade-in-right"
+          id="d3"
+          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png"
+          style="width: 210px; top: 4%; right: 4%; transition-delay: 0.15s"
+          alt=""
+        />
+        <img
+          class="about-deco fade-in-right"
+          id="d4"
+          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
+          style="width: 220px; bottom: 8%; right: 10%; transition-delay: 0.3s"
+          alt=""
+        />
+        <div class="about-inner">
+          <h2 class="about-heading hero-heading fade-in" id="abouth">
+            About me
+          </h2>
+          <p
+            class="about-text fade-in"
+            id="aboutp"
+            style="transition-delay: 0.2s"
+          >
+            <span id="animated-text"
+              >Hey, I'm Subham.
+
+I’m an 18-year-old
+ Tech student who has been studying the coding over 2 years.
+ I specialize in C++, Python, Java, and HTML.
+  From logical problem-solving to late-night vibe coding sessions,
+   I enjoy every bit of turning logic into reality. 
+  Always ready for the next big challenge!</span>
+            </span
+            >
+          </p>
+          <button class="contact-btn fade-in" style="transition-delay: 0.4s">
+            Contact Me
+          </button>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services">
+        <h2 class="services-heading">Services</h2>
+        <div class="services-list">
+          <div class="service-item fade-in" style="transition-delay: 0s">
+            <div class="svc-num">01</div>
+            <div class="svc-content">
+              <div class="svc-name">Web Development</div>
+              <div class="svc-desc">
+                Building responsive, user-friendly websites and web applications
+                using modern technologies and best practices to ensure optimal
+                performance and scalability.
+              </div>
+            </div>
+          </div>
+          <div class="service-item fade-in" style="transition-delay: 0.1s">
+            <div class="svc-num">02</div>
+            <div class="svc-content">
+              <div class="svc-name">Web Design</div>
+              <div class="svc-desc">
+               designing clean, modern, and conversion-focused websites with attention to layout, typography, and user experience.
+              </div>
+            </div>
+          </div>
+          <div class="service-item fade-in" style="transition-delay: 0.2s">
+            <div class="svc-num">03</div>
+            <div class="svc-content">
+              <div class="svc-name">Vibe Coding</div>
+              <div class="svc-desc">
+                Creating visually appealing and interactive web experiences that
+                align with the brand&apos;s identity and resonate with the target
+                audience.
+              </div>
+            </div>
+          </div>
+          <div class="service-item fade-in" style="transition-delay: 0.3s">
+            <div class="svc-num">04</div>
+            <div class="svc-content">
+              <div class="svc-name">YouTube</div>
+              <div class="svc-desc">
+                Producing engaging video content for YouTube, including tutorials,
+                vlogs, and promotional videos, to enhance brand visibility and
+                connect with the audience.
+            </div>
+          </div>
+          
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <h2 class="proj-heading hero-heading">Project</h2>
+        <div class="proj-stack" id="projStack">
+          <div class="proj-sticky" style="z-index: 1">
+            <div class="proj-card" id="card0" style="top: 96px">
+              <div class="card-top">
+                <div class="hero-heading card-num">01</div>
+                <div class="card-meta">
+                  <span class="card-cat">Client</span>
+                  <span class="card-name">Nextlevel Studio</span>
+                </div>
+                <button class="live-btn">Live Project</button>
+              </div>
+              <div class="card-imgs">
+                <div class="col1">
+                  <img
+                    src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85"
+                    alt="Nextlevel Studio 1"
+                    loading="lazy"
+                  />
+                  <img
+                    src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85"
+                    alt="Nextlevel Studio 2"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="col2">
+                  <img
+                    src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85"
+                    alt="Nextlevel Studio 3"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-sticky" style="z-index: 2">
+            <div class="proj-card" id="card1" style="top: 124px">
+              <div class="card-top">
+                <div class="hero-heading card-num">02</div>
+                <div class="card-meta">
+                  <span class="card-cat">Personal</span>
+                  <span class="card-name">Aura Brand Identity</span>
+                </div>
+                <button class="live-btn">Live Project</button>
+              </div>
+              <div class="card-imgs">
+                <div class="col1">
+                  <img
+                    src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055713_9c8b9c5e-7a3d-4c8e-9a7c-5f0b1a7cbb3b.png&w=1280&q=85"
+                    alt="Aura 1"
+                    loading="lazy"
+                  />
+                  <img
+                    src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85"
+                    alt="Aura 2"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="col2">
+                  <img
+                    src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85"
+                    alt="Aura 3"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-sticky" style="z-index: 3">
+            <div class="proj-card" id="card2" style="top: 152px">
+              <div class="card-top">
+                <div class="hero-heading card-num">03</div>
+                <div class="card-meta">
+                  <span class="card-cat">Client</span>
+                  <span class="card-name">Solaris Digital</span>
+                </div>
+                <button class="live-btn">Live Project</button>
+              </div>
+              <div class="card-imgs">
+                <div class="col1">
+                  <img
+                    src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85"
+                    alt="Solaris 1"
+                    loading="lazy"
+                  />
+                  <img
+                    src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85"
+                    alt="Solaris 2"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="col2">
+                  <img
+                    src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85"
+                    alt="Solaris 3"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const imgs1 = [
+        "https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif",
+        "https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif",
+        "https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif",
+        "https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif",
+        "https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif",
+        "https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif",
+        "https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif",
+        "https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif",
+        "https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif",
+        "https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif",
+        "https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif",
+      ];
+      const imgs2 = [
+        "https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif",
+        "https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif",
+        "https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif",
+        "https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif",
+        "https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif",
+        "https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif",
+        "https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif",
+        "https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif",
+        "https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif",
+        "https://motionsites.ai/assets/hero-celestia-preview-0yO3jXO8.gif",
+      ];
+      function buildRow(el, arr) {
+        const tripled = [...arr, ...arr, ...arr];
+        tripled.forEach((src) => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.loading = "lazy";
+          img.alt = "";
+          el.appendChild(img);
+        });
+      }
+      buildRow(document.getElementById("row1"), imgs1);
+      buildRow(document.getElementById("row2"), imgs2);
+
+      const marquee = document.getElementById("marquee");
+      const row1 = document.getElementById("row1");
+      const row2 = document.getElementById("row2");
+
+      function updateMarquee() {
+        const top = marquee.getBoundingClientRect().top + window.scrollY;
+        const offset = (window.scrollY - top + window.innerHeight) * 0.3;
+        row1.style.transform = `translateX(${offset - 200}px)`;
+        row2.style.transform = `translateX(${-(offset - 200)}px)`;
+      }
+      window.addEventListener("scroll", updateMarquee, { passive: true });
+      updateMarquee();
+
+      const allFadeIn = document.querySelectorAll(
+        ".fade-in,.fade-in-left,.fade-in-right",
+      );
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0, rootMargin: "50px" },
+      );
+      allFadeIn.forEach((el) => obs.observe(el));
+
+      setTimeout(() => {
+        document.getElementById("nav").classList.add("visible");
+        setTimeout(
+          () => document.getElementById("h1").classList.add("visible"),
+          150,
+        );
+        setTimeout(
+          () => document.getElementById("hdesc").classList.add("visible"),
+          350,
+        );
+        setTimeout(
+          () => document.getElementById("hbtn").classList.add("visible"),
+          500,
+        );
+        setTimeout(() => {
+          const p = document.getElementById("portrait");
+          p.style.transform = "translateX(-50%) translateY(0)";
+          p.style.opacity = "1";
+        }, 600);
+      }, 100);
+      document.getElementById("portrait").style.transition =
+        "opacity 0.7s cubic-bezier(0.25,0.1,0.25,1),transform 0.7s cubic-bezier(0.25,0.1,0.25,1)";
+
+      const animText = document.getElementById("animated-text");
+      const text = animText.textContent;
+      animText.innerHTML = "";
+      const chars = text.split("").map((ch, i) => {
+        const span = document.createElement("span");
+        span.textContent = ch == " " ? "\u00A0" : ch;
+        span.style.opacity = "0.2";
+        span.style.transition = `opacity 0.1s`;
+        span.dataset.i = i;
+        animText.appendChild(span);
+        return span;
+      });
+      function updateChars() {
+        const p = document.getElementById("aboutp");
+        const rect = p.getBoundingClientRect();
+        const wh = window.innerHeight;
+        const start = wh * 0.8;
+        const end = wh * 0.2;
+        const progress = Math.min(
+          1,
+          Math.max(0, (start - rect.top) / (start - end)),
+        );
+        const activeCount = Math.floor(progress * chars.length);
+        chars.forEach((s, i) => {
+          s.style.opacity = i < activeCount ? "1" : "0.2";
+        });
+      }
+      window.addEventListener("scroll", updateChars, { passive: true });
+
+      const cards = [
+        document.getElementById("card0"),
+        document.getElementById("card1"),
+        document.getElementById("card2"),
+      ];
+      const totalCards = 3;
+      function updateCards() {
+        const stack = document.getElementById("projStack");
+        const rect = stack.getBoundingClientRect();
+        cards.forEach((card, i) => {
+          const progress = Math.min(
+            1,
+            Math.max(0, (rect.top * -1) / (rect.height - window.innerHeight)),
+          );
+          const targetScale = 1 - (totalCards - 1 - i) * 0.03;
+          const currentScale =
+            i < totalCards - 1
+              ? Math.max(
+                  targetScale,
+                  1 -
+                    (progress * (totalCards - 1 - i) * 0.03 +
+                      0.03 * (totalCards - 1 - i - 1 + 1)),
+                )
+              : 1;
+          card.style.transform = `scale(${Math.max(targetScale, 1 - Math.min(1, progress) * 0.06 * (totalCards - 1 - i))})`;
+        });
+      }
+      window.addEventListener("scroll", updateCards, { passive: true });
+
+      const magnet = document.querySelector(".hero-portrait");
+      if (magnet) {
+        magnet.addEventListener("mousemove", (e) => {
+          const rect = magnet.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = (e.clientX - cx) / 3;
+          const dy = (e.clientY - cy) / 3;
+          magnet.querySelector("img").style.transform =
+            `translate3d(${dx}px,${dy}px,0)`;
+          magnet.querySelector("img").style.transition =
+            "transform 0.3s ease-out";
+        });
+        magnet.addEventListener("mouseleave", () => {
+          magnet.querySelector("img").style.transform = "translate3d(0,0,0)";
+          magnet.querySelector("img").style.transition =
+            "transform 0.6s ease-in-out";
+        });
+      }
+    </script>
+  </body>
+</html>
